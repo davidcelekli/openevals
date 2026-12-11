@@ -40,8 +40,9 @@ export async function _scorer(params: {
       return false;
     }
 
-    const outputHasToolCalls = output.tool_calls != null;
-    const referenceHasToolCalls = referenceOutput.tool_calls != null;
+    // An empty tool_calls list means no tool calls, as in the Python package.
+    const outputHasToolCalls = (output.tool_calls?.length ?? 0) > 0;
+    const referenceHasToolCalls = (referenceOutput.tool_calls?.length ?? 0) > 0;
 
     if (outputHasToolCalls !== referenceHasToolCalls) {
       return false;
